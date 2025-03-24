@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriFarm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+   
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="{{ asset('images/Group.png') }}" alt="Logo" width="40" height="40" class="align-text-top d-inline-block">
+                AgriFarm
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+                 <!-- Search Bar -->
+                 <form class="d-flex ms-5" role="search">
+                    <div class="input-group">
+                      <span class="bg-white input-group-text border-end-0">
+                        <i class="fas fa-search text-muted"></i>
+                      </span>
+                      <input class="form-control border-start-0" type="search" placeholder="Search" aria-label="Search"></input>
+                      <button class="btn btn-success" type="submit" border-redious="20px">Search</button>
+
+
+                    </div>
+                  </form>
+            </div>
+        </div>
+    </nav>
+    <header class="text-white hero" style="position: relative; height: 100vh; width: 100%; margin-bottom: 50px;">
+        <!-- Background Image Container -->
+        <div style="background: url('{{ asset('images/main-slider-1-1 1.png') }}') no-repeat center center; 
+                    background-size: cover; 
+                    position: absolute; 
+                    top: 0; left: 0; 
+                    width: 100%; height: 100%;
+                    z-index: -1;">
+        </div>
+    
+        <!-- Content Container -->
+        <div class="container" style="position: relative; z-index: 1; text-align: center; top: 50%; transform: translateY(-50%);">
+            <h1 style="font-size: 3rem; font-weight: bold;">AGRIFARM</h1>
+            <p id="simulated-text"contenteditable="false"  style="font-size: 1.2rem; max-width: 650px; margin: 0 auto;">
+                A digital marketplace for direct farmer-to-buyer transactions with bidding.
+            </p>
+            <div style="margin-top: 20px;">
+                <a href="{{ route('login') }}" class="btn btn-custom me-2" style="padding: 10px 20px; background-color: #f9a826; border: none; color: white; border-radius: 5px;">Log In Here</a>
+                <a href="{{ route('register') }}" class="btn btn-custom" style="padding: 10px 20px; background-color: #f9a826; border: none; color: white; border-radius: 5px;">Sign-Up Here</a>
+            </div>
+            
+        </div>
+    </header>
+    
+    
+    <section class="container my-5">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="images/da085bd6e9418897239f27f4e450d6ed.jpg" class="rounded img-fluid" alt="Farming" width="350" height="350" border-redius="15px"> 
+            </div>
+            <div class="col-md-6">
+                <h2>Products from pure Agricultural and Organic Farm</h2>
+                <p class="section-divider">We’re leader in Agricultural market.Products from pure agricultural and organic farms are known for their high nutritional value, freshness, and sustainability. These farms avoid synthetic pesticides, chemical fertilizers, and genetically modified organisms (GMOs), ensuring that the produce is natural and safe for consumption. Organic fruits, vegetables, dairy, and grains retain their original taste and are rich in essential vitamins and minerals. Additionally, organic farming promotes soil health,
+                     biodiversity, and eco-friendly practices, making it a responsible choice for 
+                     both consumers and the environment. Choosing products from pure agricultural and
+                      organic farms supports local farmers and contributes to a healthier lifestyle.</p>
+            </div>
+        </div>
+
+        <section class="container my-5 section-bg" style="background-image: url('images/istockphoto-1292399669-612x612.jpg'); background-size: cover; background-position: center center; padding: 50px 0;">
+                <h2 class="text-center" style="color: #6B8E23; font-weight: bold;">The Best Agriculture Market</h2>
+                    <div class="simulated-text">
+                        <p id="simulated-text2">
+                            The best agriculture markets are vital hubs for both consumers and farmers. These markets typically offer a wide range of fresh, high-quality produce, ensuring that consumers have access to nutritious and seasonal items. Farmers benefit from these markets by being able to sell their goods directly to consumers, cutting out middlemen and thus maximizing their profits. This direct connection fosters stronger relationships and builds a sense of community
+                            The best agriculture markets also promote sustainability, often showcasing organic and eco-friendly produce. They provide consumers with a chance to support local farming and make healthier food choices while contributing to environmentally friendly practices.These markets are often at the forefront of innovations in food production and agricultural practices, offering educational opportunities to the public. In addition to produce, you may also find a range of artisanal products, value-added goods, and services that further enhance the agricultural ecosystem.
+                    
+                        </p>
+                    </div>
+                </section>
+                
+                <div class="mt-4 row">
+                    <div class="col-md-4">
+                        <div class="feature-box">
+                            <i class="fas fa-user-check"></i>
+                            <h4>1000+ Registered Agropreneur</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-box">
+                            <i class="fas fa-users"></i>
+                            <h4>2000+ Registered Farmers</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-box">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <h4>Access to finance for small farmers</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+    
+            <footer class="py-4 footer bg-light text-dark">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <img src="images/Group.png" alt="AgriFarm Logo" width="40" height="40" class="align-text-top d-inline-block">   AgriFarm 
+         
+                            <p>Agricultural Market and Bidding System: AgriFarm</p>
+                        </div>
+                        <div class="col-md-2">
+                            <h5>My Account</h5>
+                            <ul class="list-unstyled">
+                                <li><a href="#">My Account</a></li>
+                                <li><a href="#">Order History</a></li>
+                                <li><a href="#">Shopping Cart</a></li>
+                                <li><a href="#">Wishlist</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-2">
+                            <h5>Helps</h5>
+                            <ul class="list-unstyled">
+                                <li><a href="#">Contact</a></li>
+                                <li><a href="#">FAQs</a></li>
+                                <li><a href="#">Terms & Conditions</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="text-center col-md-4">
+                            <h5>Follow Us</h5>
+                            <a href="#" class="mx-1 btn btn-primary btn-sm" target="_blank">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="mx-1 btn btn-danger btn-sm" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="mx-1 btn btn-info btn-sm" target="_blank">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            
+                            <!-- Contact Number and Email -->
+                            <div class="mt-3">
+                                <p><strong>Contact Us:</strong></p>
+                                <p><i class="fas fa-phone-alt"></i> <a href="tel:+1234567890" class="text-white text-decoration-none">+88 01721551970</a></p>
+                                <p><i class="fas fa-envelope"></i> <a href="mailto:contact@yourdomain.com" class="text-white text-decoration-none">johirulsobuj10@gmail.com</a></p>
+                            </div>
+                        </div>
+                        
+                </div>
+            </footer>
+            
+            <!-- Bootstrap CSS & JS -->
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+            <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+            <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const simulatedText = document.getElementById('simulated-text2');
+            const textContent = simulatedText.innerHTML;
+            simulatedText.innerHTML = '';  // Clear text for simulation
+    
+            let i = 0;
+            let typingSpeed = 50;  // Speed of typing (ms per character)
+            let newLineSpeed = 2000; // Speed for new lines to be typed
+    
+            function typeWriter() {
+                if (i < textContent.length) {
+                    // Create a new line effect
+                    if (textContent.charAt(i) === '\n') {
+                        simulatedText.innerHTML += "<br>"; // Add line break
+                        i++;
+                        setTimeout(typeWriter, newLineSpeed);
+                    } else {
+                        simulatedText.innerHTML += textContent.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, typingSpeed);
+                    }
+                }
+            }
+    
+            typeWriter();
+        });
+    </script>
+    
+    
+</body>
+</html>
