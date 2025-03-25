@@ -25,17 +25,17 @@
 <body class="text-gray-900 bg-gray-100">
 
     <div id="app">
-        <!-- Navbar -->
-        <nav class="bg-white shadow-md navbar navbar-expand-lg navbar-light">
+        <nav class="shadow-md bg-olive navbar navbar-expand-lg navbar-light">
             <div class="container">
-                <a class="text-lg font-bold navbar-brand" href="{{ url('/') }}">
+                <img src="{{ asset('images/Group.png') }}" alt="Logo" width="40" height="40" class="align-text-top d-inline-block">
+                <a class="text-lg font-bold text-white navbar-brand" href="{{ url('/') }}">
                     {{ config('app.name', 'Laravel') }}
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-
+        
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         @guest
@@ -51,9 +51,9 @@
                             @endif
                         @else
                             <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="font-semibold text-gray-700 nav-link dropdown-toggle" href="#" role="button"
+                                <a id="navbarDropdown" class="font-semibold text-white nav-link dropdown-toggle" href="#" role="button"
                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }}
+                                    {{ Auth::user()->name }} ({{ Auth::user()->role ?? 'User' }})
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end">
                                     <a class="dropdown-item" href="{{ route('logout') }}"
@@ -71,6 +71,13 @@
                 </div>
             </div>
         </nav>
+        
+        <style>
+            .bg-olive {
+                background-color: #52524e !important;
+            }
+        </style>
+        
 
         <!-- Main Content -->
         <main class="container py-8 mx-auto">
