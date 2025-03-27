@@ -6,6 +6,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\FarmerController;
 use App\Http\Controllers\BuyerController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\BidController;
+
 
 // Home page
 Route::get('/', function () {
@@ -19,6 +22,9 @@ Auth::routes(['verify' => true]);
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register', [RegisterController::class, 'register']);
 
+// Redirect users after login based on their role
+Route::get('/home', [HomeController::class, 'redirectUser'])->middleware(['auth', 'verified'])->name('home');
+
 // Role-based dashboards (Only apply 'role' middleware here)
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/farmer/dashboard', [FarmerController::class, 'index'])
@@ -31,5 +37,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 
-// Redirect users after login based on their role
-Route::get('/home', [HomeController::class, 'redirectUser'])->middleware(['auth', 'verified'])->name('home');
+
+// Product and bidding system routes
+
+// Product and bidding system routes
+Route::middleware(['auth'])->group(function () {
+    // Display all available products
+    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+
+    // Routes for Farmers to create and manage products
+    Route::middleware(['auth'])->group(function () {
+        Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
+        Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+    });
+
+    // Routes for Buyers to place bids
+    Route::middleware('auth')->group(function () {
+        Route::post('/products/{product}/bid', [BidController::class, 'store'])->name('bids.store');
+    });
+});
+

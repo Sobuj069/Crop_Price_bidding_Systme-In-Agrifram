@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('auth-bg', 'auth-background')
 
 @section('content')
     <!-- Custom CSS -->

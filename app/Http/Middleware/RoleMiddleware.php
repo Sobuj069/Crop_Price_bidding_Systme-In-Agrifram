@@ -27,3 +27,4 @@ class RoleMiddleware
         return redirect('/'); // You can change the redirect location if needed
     }
 }
+

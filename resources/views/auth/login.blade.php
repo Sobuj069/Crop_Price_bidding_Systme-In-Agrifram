@@ -1,9 +1,11 @@
 @extends('layouts.app')
+@section('auth-bg', 'auth-background')
+
 @section('content')
 <div class="container d-flex justify-content-center align-items-center min-vh-100">
     <div class="col-md-6">
-        <div class="border-0 shadow-lg card rounded-4" style="background: linear-gradient(135deg, #ff9a9e, #fad0c4);">
-            <div class="text-center text-white card-header" style="background: linear-gradient(135deg, #ff758c, #ff7eb3); font-size: 24px; font-weight: bold;">
+        <div class="border-0 shadow-lg card rounded-4" style="background: linear-gradient(135deg, #4caf50,#4caf50);">
+            <div class="text-center text-white card-header" style="background: linear-gradient(135deg, #4caf50, #4caf50); font-size: 24px; font-weight: bold;">
                 {{ __('Login') }}
             </div>
 
@@ -41,12 +43,12 @@
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center">
-                        <button type="submit" class="px-4 btn btn-lg btn-primary" style="background: linear-gradient(135deg, #ff758c, #ff7eb3); border: none;">
+                        <button type="submit" class="px-4 btn btn-lg btn-primary" style="background: linear-gradient(135deg, #4caf50, #4caf50); border: none;">
                             {{ __('Login') }}
                         </button>
 
                         @if (Route::has('password.request'))
-                            <a class="btn btn-link text-decoration-none text-danger" href="{{ route('password.request') }}">
+                            <a class="btn btn-link text-decoration-none text-dark" href="{{ route('password.request') }}">
                                 {{ __('Forgot Your Password?') }}
                             </a>
                         @endif

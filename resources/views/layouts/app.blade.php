@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- Custom CSS -->
-    <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/custom.css') }}?v={{ time() }}" rel="stylesheet">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -22,7 +22,7 @@
     <script src="{{ asset('node_modules/bootstrap/dist/js/bootstrap.bundle.min.js') }}" defer></script>
 
 </head>
-<body class="text-gray-900 bg-gray-100">
+<body class="text-gray-900 bg-gray-100 @yield('auth-bg')">
 
     <div id="app">
         <nav class="shadow-md bg-olive navbar navbar-expand-lg navbar-light">
@@ -52,9 +52,9 @@
                         @else
                             <li class="nav-item dropdown">
                                 <a id="navbarDropdown" class="font-semibold text-white nav-link dropdown-toggle" href="#" role="button"
-                                   data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }} ({{ Auth::user()->role ?? 'User' }})
-                                </a>
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                 {{ Auth::user()->name }} ({{ Auth::user()->role ?? 'User' }}) - ID: {{ Auth::user()->id }}
+                             </a>
                                 <div class="dropdown-menu dropdown-menu-end">
                                     <a class="dropdown-item" href="{{ route('logout') }}"
                                        onclick="event.preventDefault();
@@ -66,6 +66,18 @@
                                     </form>
                                 </div>
                             </li>
+                            <!-- Role-based Links -->
+                            @if(Auth::check())
+                                @if(Auth::user()->isFarmer())
+                                    <li class="nav-item">
+                                        <a href="{{ route('farmer.dashboard') }}" class="nav-link">📊 Farmer Dashboard</a>
+                                    </li>
+                                @elseif(Auth::user()->isBuyer())
+                                    <li class="nav-item">
+                                        <a href="{{ route('buyer.dashboard') }}" class="nav-link">📊 Buyer Dashboard</a>
+                                    </li>
+                                @endif
+                            @endif
                         @endguest
                     </ul>
                 </div>
@@ -77,7 +89,6 @@
                 background-color: #52524e !important;
             }
         </style>
-        
 
         <!-- Main Content -->
         <main class="container py-8 mx-auto">

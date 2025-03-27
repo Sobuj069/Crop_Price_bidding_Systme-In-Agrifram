@@ -50,21 +50,44 @@
 <div class="d-flex">
     <div class="sidebar">
         <h4 class="mb-4">AgriFarm</h4>
-        <a href="#" class="active"><i class="fas fa-chart-line me-2"></i> Dashboard</a>
-        <a href="#"><i class="fas fa-home me-2"></i> Home</a>
-        <a href="#"><i class="fas fa-gavel me-2"></i> My Bid</a>
-        <a href="#"><i class="fas fa-box me-2"></i> Products</a>
-        <a href="#"><i class="fas fa-history me-2"></i> Bidding History</a>
-        <a href="#"><i class="fas fa-shopping-cart me-2"></i> Order</a>
-        <a href="#"><i class="fas fa-credit-card me-2"></i> Payment</a>
-        <a href="#"><i class="fas fa-cog me-2"></i> Setting</a>
-        <a  href="{{ route('logout') }}"
-        onclick="event.preventDefault();
-                  document.getElementById('logout-form').submit();"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
-        
+        <a href="{{ route('farmer.dashboard') }}" class="active">📊 Farmer Dashboard</a>
+        <a href="#">🏠 Home</a>
+        <a href="#">💰 My Bid</a>
+        <a href="#">📦 Products</a>
+        <a href="#">📜 Bidding History</a>
+        <a href="#">🛍️ Order</a>
+        <a href="#">💵 Payment</a>
+        <a href="#">⚙️ Settings</a>
+        <a href="{{ route('logout') }}"
+            onclick="event.preventDefault();
+                      document.getElementById('logout-form').submit();"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
     </div>
+
     <div class="content">
-        <h2>Dashboard Content</h2>
+        <h2>👨‍🌾 Farmer Dashboard</h2>
+        <a href="{{ route('products.create') }}" class="btn btn-success">➕ Add New Product</a>
+
+        <h3 class="mt-4">📦 My Products</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Starting Price</th>
+                    <th>Current Price</th>
+                    <th>End Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($products as $product)
+                    <tr>
+                        <td>{{ $product->name }}</td>
+                        <td>${{ $product->starting_price }}</td>
+                        <td>${{ $product->current_price }}</td>
+                        <td>{{ $product->end_time }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
     </div>
 </div>
 @endsection

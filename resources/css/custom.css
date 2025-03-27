@@ -12,3 +12,10 @@
     background-color: #45a049;
     border-color: #45a049;
 }
+.auth-background {
+    background: url('/images/main-slider-1-1.png') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh; /* Ensures it covers full screen */
+    width: 100%;
+}
+

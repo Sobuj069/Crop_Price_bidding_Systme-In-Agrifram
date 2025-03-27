@@ -3,7 +3,7 @@
 @section('content')
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container">
-        <span class="navbar-brand">Welcome, {{ auth()->user()->name }}! You are logged in as a Buyer.</span>
+        <span class="navbar-brand" text-align="center">Welcome, {{ auth()->user()->name }}! You are logged in as a Buyer.</span>
     </div>
 </nav>
 
@@ -45,28 +45,54 @@
         width: 100%;
         padding: 20px;
     }
- 
-
 </style>
 
 <div class="d-flex">
     <div class="sidebar">
         <h4 class="mb-4">AgriFarm</h4>
-        <a href="#" class="active"><i class="fas fa-chart-line me-2"></i> Dashboard</a>
-        <a href="#"><i class="fas fa-home me-2"></i> Home</a>
-        <a href="#"><i class="fas fa-gavel me-2"></i> My Bid</a>
-        <a href="#"><i class="fas fa-box me-2"></i> Products</a>
-        <a href="#"><i class="fas fa-history me-2"></i> Bidding History</a>
-        <a href="#"><i class="fas fa-shopping-cart me-2"></i> Order</a>
-        <a href="#"><i class="fas fa-credit-card me-2"></i> Payment</a>
-        <a href="#"><i class="fas fa-cog me-2"></i> Setting</a>
-        <a  href="{{ route('logout') }}"
-        onclick="event.preventDefault();
-                  document.getElementById('logout-form').submit();"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
-        
+        <a href="#" class="active">📊 Dashboard</a>
+        <a href="#">🏠Home</a>
+        <a href="#">💰My Bid</a>
+        <a href="#">📦Products</a>
+        <a href="#">📜 Bidding History</a>
+        <a href="#">🛍️ Order</a>
+        <a href="#">💵 Payment</a>
+        <a href="#">⚙️ Setting</a>
+        <a href="{{ route('logout') }}"
+           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+           <i class="fas fa-sign-out-alt me-2"></i> Logout
+        </a>
     </div>
     <div class="content">
-        <h2>Dashboard Content</h2>
+        <h2>🛒 Buyer Dashboard</h2>
+
+        <h3 class="mt-4">🔹 Available Products</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Current Price</th>
+                    <th>End Time</th>
+                    <th>Bid</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($products as $product)
+                    <tr>
+                        <td>{{ $product->name }}</td>
+                        <td>${{ $product->current_price }}</td>
+                        <td>{{ $product->end_time }}</td>
+                        <td>
+                            <form action="{{ route('bids.store', $product->id) }}" method="POST">
+                                @csrf
+                                <input type="number" name="bid_amount" class="form-control" required>
+                                <button type="submit" class="mt-2 btn btn-primary">Place Bid</button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
     </div>
 </div>
 @endsection
