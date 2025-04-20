@@ -29,7 +29,10 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'role' => ['required', 'in:farmer,buyer'], // Validate role selection
+            'role' => ['required', 'in:farmer,buyer'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'nid_number' => ['nullable', 'string', 'max:30'],
+            'address' => ['nullable', 'string'],
         ]);
     }
 
@@ -40,6 +43,9 @@ class RegisterController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
             'role' => $data['role'],
+            'phone' => $data['phone'] ?? null,
+            'nid_number' => $data['nid_number'] ?? null,
+            'address' => $data['address'] ?? null,
         ]);
     }
 

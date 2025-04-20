@@ -53,7 +53,7 @@
         <a href="#" class="active">📊 Dashboard</a>
         <a href="#">🏠Home</a>
         <a href="#">💰My Bid</a>
-        <a href="#">📦Products</a>
+        <a href="{{ route('products.index') }}">📦 Products</a>
         <a href="#">📜 Bidding History</a>
         <a href="#">🛍️ Order</a>
         <a href="#">💵 Payment</a>
@@ -65,7 +65,6 @@
     </div>
     <div class="content">
         <h2>🛒 Buyer Dashboard</h2>
-
         <h3 class="mt-4">🔹 Available Products</h3>
         <table class="table">
             <thead>
@@ -74,6 +73,7 @@
                     <th>Current Price</th>
                     <th>End Time</th>
                     <th>Bid</th>
+                    <th>Quantity</th>
                 </tr>
             </thead>
             <tbody>
@@ -82,6 +82,7 @@
                         <td>{{ $product->name }}</td>
                         <td>${{ $product->current_price }}</td>
                         <td>{{ $product->end_time }}</td>
+                        <td>{{ $product->description }}</td>
                         <td>
                             <form action="{{ route('bids.store', $product->id) }}" method="POST">
                                 @csrf
@@ -89,6 +90,7 @@
                                 <button type="submit" class="mt-2 btn btn-primary">Place Bid</button>
                             </form>
                         </td>
+                        <td><a href="{{ route('products.show', $product->id) }}" class="btn btn-info">Bider List Show </a></td>
                     </tr>
                 @endforeach
             </tbody>

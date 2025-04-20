@@ -13,7 +13,7 @@ class Product extends Model
 
     public function farmer()
     {
-        return $this->belongsTo(User::class, 'id');
+        return $this->belongsTo(User::class, 'farmer_id'); // Assuming Farmers are stored in the Users table
     }
 
     public function bids()

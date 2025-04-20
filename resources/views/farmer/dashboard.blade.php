@@ -52,8 +52,7 @@
         <h4 class="mb-4">AgriFarm</h4>
         <a href="{{ route('farmer.dashboard') }}" class="active">📊 Farmer Dashboard</a>
         <a href="#">🏠 Home</a>
-        <a href="#">💰 My Bid</a>
-        <a href="#">📦 Products</a>
+        <a href="{{ route('products.index') }}">📦 Products</a>
         <a href="#">📜 Bidding History</a>
         <a href="#">🛍️ Order</a>
         <a href="#">💵 Payment</a>
@@ -75,15 +74,32 @@
                     <th>Starting Price</th>
                     <th>Current Price</th>
                     <th>End Time</th>
+                    <th>Quantity</th>
+                    <th>Highest Bidder</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($products as $product)
+                    @php
+                        $highestBid = $product->bids->sortByDesc('amount')->first();
+                    @endphp
                     <tr>
                         <td>{{ $product->name }}</td>
                         <td>${{ $product->starting_price }}</td>
                         <td>${{ $product->current_price }}</td>
                         <td>{{ $product->end_time }}</td>
+                        <td>{{ $product->description }}</td>
+                        <td>
+                            @if ($highestBid && $highestBid->user)
+                                <strong>{{ $highestBid->user->name }}</strong> (ID: {{ $highestBid->user->id }})  
+                                <br>Bid: ${{ $highestBid->bid_amount}} 
+                            @else
+                                No bids yet.
+                            @endif
+                        </td>
+                        <td><a href="{{ route('products.show', $product->id) }}" class="btn btn-info">Bider List Show</a></td> 
+                        
+                        
                     </tr>
                 @endforeach
             </tbody>

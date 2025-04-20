@@ -15,6 +15,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/admin', function () {
+    return view('welcome');
+});
 // Authentication routes with email verification
 Auth::routes(['verify' => true]);
 
@@ -56,4 +59,10 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/products/{product}/bid', [BidController::class, 'store'])->name('bids.store');
     });
 });
+
+Route::post('/products/{product}/close-auction', [ProductController::class, 'closeAuction'])->middleware('auth')->name('products.closeAuction');
+
+
+Route::get('/products/{id}', [ProductController::class, 'shows'])->name('products.show');
+
 

@@ -37,7 +37,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="description" class="form-label">Description</label>
+            <label for="description" class="form-label"> Quantity</label>
             <textarea name="description" class="form-control" required></textarea>
         </div>
 
