@@ -128,20 +128,20 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with('success', 'Product deleted successfully!');
     }
 
-    public function shows($id)
-    {
-        // Eager load bids with user info, sorted by bid_amount in descending order
-        $product = Product::with(['bids' => function ($query) {
-            $query->with('user')->orderBy('bid_amount', 'desc');
-        }])->findOrFail($id);
-        
-        // The first bid in the sorted list is the highest bid
-        $highestBid = $product->bids->first(); // Because it's already sorted
-        
-        // Pass the product and the highest bid to the view
-        return view('products.show', compact('product', 'highestBid'));
-    }
+public function shows($id)
+{
+    // Eager load bids with user info, sorted by bid_amount in descending order
+    $product = Product::with(['bids' => function ($query) {
+        $query->with('user')->orderBy('bid_amount', 'desc');
+    }])->findOrFail($id);
     
+    // The first bid in the sorted list is the highest bid
+    $highestBid = $product->bids->first(); // Because it's already sorted
+    
+    // Pass the product and the highest bid to the view
+    return view('products.show', compact('product', 'highestBid'));
+}
+
     
 
 }

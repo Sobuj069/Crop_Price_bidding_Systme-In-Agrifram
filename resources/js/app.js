@@ -15,3 +15,11 @@ import './bootstrap';
 import './components/Example';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap';
+
+import 'bootstrap';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import 'bootstrap/dist/css/bootstrap.min.css'; // ✅ CSS
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'; // ✅ JS
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import 'bootstrap/dist/js/bootstrap.bundle.min';
+import '../css/app.css'; // or your SCSS if using it

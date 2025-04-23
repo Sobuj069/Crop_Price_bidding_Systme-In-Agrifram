@@ -55,7 +55,8 @@
         <a href="{{ route('products.index') }}">📦 Products</a>
         <a href="#">📜 Bidding History</a>
         <a href="#">🛍️ Order</a>
-        <a href="#">💵 Payment</a>
+        <a href="{{ route('payment.form') }}">💵 Payment</a>
+
         <a href="#">⚙️ Settings</a>
         <a href="{{ route('logout') }}"
             onclick="event.preventDefault();

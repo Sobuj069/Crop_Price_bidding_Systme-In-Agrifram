@@ -66,3 +66,13 @@ Route::post('/products/{product}/close-auction', [ProductController::class, 'clo
 Route::get('/products/{id}', [ProductController::class, 'shows'])->name('products.show');
 
 
+
+
+//Payment Section
+use App\Http\Controllers\PaymentController;
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/pay', [PaymentController::class, 'showForm'])->name('payment.form');
+    Route::post('/pay', [PaymentController::class, 'processPayment'])->name('payment.process');
+});
+Route::get('/payment/{productId}', [PaymentController::class, 'showForm'])->name('payment.form');

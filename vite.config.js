@@ -12,10 +12,32 @@ export default defineConfig({
         }),
     ],
 
-
     server: {
-        port: 5176, // Change this to any available port
-        strictPort: true, // Prevents auto-switching to another port
-        host: 'localhost', // Ensures it binds to localhost
+        port: 5176,
+        strictPort: true,
+        host: 'localhost',
     },
+
+    // Add CSS-specific configuration
+    css: {
+        postcss: {
+            // This will ensure proper handling of @import rules
+            config: true
+        },
+        preprocessorOptions: {
+            // If using SCSS
+            scss: {
+                additionalData: `
+                    @import "bootstrap/scss/functions";
+                    @import "bootstrap/scss/variables";
+                    @import "bootstrap/scss/mixins";
+                `
+            }
+        }
+    },
+
+    // Ensure proper handling of CSS imports
+    optimizeDeps: {
+        include: ['bootstrap']
+    }
 });

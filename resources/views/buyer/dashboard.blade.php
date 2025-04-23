@@ -56,7 +56,7 @@
         <a href="{{ route('products.index') }}">📦 Products</a>
         <a href="#">📜 Bidding History</a>
         <a href="#">🛍️ Order</a>
-        <a href="#">💵 Payment</a>
+        <a href="{{ route('payment.form') }}">💵 Payment</a>
         <a href="#">⚙️ Setting</a>
         <a href="{{ route('logout') }}"
            onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
@@ -69,16 +69,19 @@
         <table class="table">
             <thead>
                 <tr>
+                    <th>Product Id</th>
                     <th>Name</th>
                     <th>Current Price</th>
                     <th>End Time</th>
-                    <th>Bid</th>
                     <th>Quantity</th>
+                    <th>Bid</th>
+                
                 </tr>
             </thead>
             <tbody>
                 @foreach($products as $product)
                     <tr>
+                        <td>{{ $product->id }}</td>
                         <td>{{ $product->name }}</td>
                         <td>${{ $product->current_price }}</td>
                         <td>{{ $product->end_time }}</td>
