@@ -56,11 +56,12 @@
         <a href="#">📜 Bidding History</a>
         <a href="#">🛍️ Order</a>
         <a href="{{ route('payment.form') }}">💵 Payment</a>
-
         <a href="#">⚙️ Settings</a>
         <a href="{{ route('logout') }}"
-            onclick="event.preventDefault();
-                      document.getElementById('logout-form').submit();"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
+           onclick="event.preventDefault();
+                     document.getElementById('logout-form').submit();">
+            <i class="fas fa-sign-out-alt me-2"></i> Logout
+        </a>
     </div>
 
     <div class="content">
@@ -68,15 +69,17 @@
         <a href="{{ route('products.create') }}" class="btn btn-success">➕ Add New Product</a>
 
         <h3 class="mt-4">📦 My Products</h3>
-        <table class="table">
+        <table class="table table-bordered">
             <thead>
                 <tr>
                     <th>Name</th>
+                    <th>Image</th>
                     <th>Starting Price</th>
                     <th>Current Price</th>
                     <th>End Time</th>
                     <th>Quantity</th>
                     <th>Highest Bidder</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -86,6 +89,13 @@
                     @endphp
                     <tr>
                         <td>{{ $product->name }}</td>
+                        <td>
+                            @if($product->image_path)
+                                <img src="{{ asset('storage/' . $product->image_path) }}" alt="Product Image" width="80" height="80">
+                            @else
+                                <span>No image</span>
+                            @endif
+                        </td>
                         <td>${{ $product->starting_price }}</td>
                         <td>${{ $product->current_price }}</td>
                         <td>{{ $product->end_time }}</td>
@@ -93,14 +103,14 @@
                         <td>
                             @if ($highestBid && $highestBid->user)
                                 <strong>{{ $highestBid->user->name }}</strong> (ID: {{ $highestBid->user->id }})  
-                                <br>Bid: ${{ $highestBid->bid_amount}} 
+                                <br>Bid: ${{ $highestBid->bid_amount }} 
                             @else
                                 No bids yet.
                             @endif
                         </td>
-                        <td><a href="{{ route('products.show', $product->id) }}" class="btn btn-info">Bider List Show</a></td> 
-                        
-                        
+                        <td>
+                            <a href="{{ route('products.show', $product->id) }}" class="btn btn-info">Bider List Show</a>
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

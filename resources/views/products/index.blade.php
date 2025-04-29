@@ -1,40 +1,35 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
-    <h2>Available Products</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Product</th>
-                <th>Farmer</th>
-                <th>Current Price</th>
-                <th>End Time</th>
-                <th>Quantity</th>
-                <th>Bid</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($products as $product)
-            <tr>
-                <td>{{ $product->name }}</td>
-                <td>{{ $product->farmer ? $product->farmer->name : 'Unknown Farmer' }}</td>
-                <td>${{ $product->current_price }}</td>
-                <td>{{ $product->end_time }}</td>
-                <td>{{ $product->description }}</td>
-                <td>
-                    @if(auth()->check() && auth()->user()->role == 'buyer')
-                        <form action="{{ route('bids.store', $product->id) }}" method="POST">
-                            @csrf
-                            <input type="number" name="bid_amount" required>
-                            <button type="submit">Bid</button>
-                        </form>
+<div class="container mt-4">
+    <h2 class="mb-4">🔹 Available Products</h2>
+
+    <div class="row g-4">
+        @foreach ($products as $product)
+            <div class="col-12 col-sm-6 col-md-4">
+                <div class="shadow-sm card h-100">
+                    @if($product->image_path)
+                        <img src="{{ asset('storage/' . $product->image_path) }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Product Image">
+                    @else
+                        <img src="https://via.placeholder.com/200x200?text=No+Image" class="card-img-top" alt="No Image">
                     @endif
-                </td>
-                
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ $product->name }}</h5>
+                        <p class="card-text">
+                            <strong>Farmer:</strong> {{ $product->farmer->name ?? 'Unknown' }}<br>
+                            <strong>Price:</strong> ${{ $product->current_price }}<br>
+                            <strong>Ends At:</strong> {{ $product->end_time }}<br>
+                            <strong>Quantity:</strong> {{ $product->description }}
+                        </p>
+                    </div>
+
+                    <div class="text-center card-footer">
+                        <a href="{{ route('products.show', $product->id) }}" class="btn btn-info btn-sm">View Bidders</a>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
 </div>
 @endsection

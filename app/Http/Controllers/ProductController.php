@@ -8,18 +8,12 @@ use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the products.
-     */
     public function index()
     {
         $products = Product::with('farmer')->get();
         return view('products.index', compact('products'));
     }
 
-    /**
-     * Show the form for creating a new product.
-     */
     public function create()
     {
         if (Auth::user()->role !== 'farmer') {
@@ -28,16 +22,14 @@ class ProductController extends Controller
         return view('products.create');
     }
 
-    /**
-     * Store a newly created product.
-     */
     public function store(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'starting_price' => 'required|numeric|min:1',
-            'end_time' => 'required|date|after:now'
+            'end_time' => 'required|date|after:now',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         if (Auth::user()->role !== 'farmer') {
@@ -51,28 +43,31 @@ class ProductController extends Controller
         $product->starting_price = $request->starting_price;
         $product->current_price = $request->starting_price;
         $product->end_time = $request->end_time;
+
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('products', 'public');
+            $product->image_path = $imagePath;
+        }
+
         $product->save();
 
         return redirect()->route('products.index')->with('success', 'Product listed successfully.');
     }
 
-    /**
-     * Display the specified product.
-     */
     public function show($id)
     {
-        $product = Product::with('farmer')->find($id);
-
-        if (!$product) {
-            return redirect()->route('products.index')->with('error', 'Product not found.');
-        }
-
-        return view('products.show', compact('product'));
+        $product = Product::with('bids.user')->findOrFail($id);
+    
+        $highestBid = $product->bids->sortByDesc('bid_amount')->first();
+    
+        $recommendedBid = $highestBid
+            ? round($highestBid->bid_amount + ($highestBid->bid_amount * 0.05), 2) // 5% increase
+            : round($product->starting_price, 2);
+    
+        return view('products.show', compact('product', 'highestBid', 'recommendedBid'));
     }
+    
 
-    /**
-     * Show the form for editing a product.
-     */
     public function edit($id)
     {
         $product = Product::find($id);
@@ -84,16 +79,14 @@ class ProductController extends Controller
         return view('products.edit', compact('product'));
     }
 
-    /**
-     * Update the product in storage.
-     */
     public function update(Request $request, $id)
     {
         $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'starting_price' => 'required|numeric|min:1',
-            'end_time' => 'required|date|after:now'
+            'end_time' => 'required|date|after:now',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $product = Product::find($id);
@@ -102,19 +95,21 @@ class ProductController extends Controller
             return redirect()->route('products.index')->with('error', 'Unauthorized access.');
         }
 
-        $product->update([
-            'name' => $request->name,
-            'description' => $request->description,
-            'starting_price' => $request->starting_price,
-            'end_time' => $request->end_time
-        ]);
+        $product->name = $request->name;
+        $product->description = $request->description;
+        $product->starting_price = $request->starting_price;
+        $product->end_time = $request->end_time;
+
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('products', 'public');
+            $product->image_path = $imagePath;
+        }
+
+        $product->save();
 
         return redirect()->route('products.index')->with('success', 'Product updated successfully!');
     }
 
-    /**
-     * Remove the product from storage.
-     */
     public function destroy($id)
     {
         $product = Product::find($id);
@@ -128,20 +123,14 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with('success', 'Product deleted successfully!');
     }
 
-public function shows($id)
-{
-    // Eager load bids with user info, sorted by bid_amount in descending order
-    $product = Product::with(['bids' => function ($query) {
-        $query->with('user')->orderBy('bid_amount', 'desc');
-    }])->findOrFail($id);
-    
-    // The first bid in the sorted list is the highest bid
-    $highestBid = $product->bids->first(); // Because it's already sorted
-    
-    // Pass the product and the highest bid to the view
-    return view('products.show', compact('product', 'highestBid'));
-}
+    public function shows($id)
+    {
+        $product = Product::with(['bids' => function ($query) {
+            $query->with('user')->orderBy('bid_amount', 'desc');
+        }])->findOrFail($id);
 
-    
+        $highestBid = $product->bids->first();
 
+        return view('products.show', compact('product', 'highestBid'));
+    }
 }

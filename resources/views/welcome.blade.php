@@ -45,6 +45,18 @@
                   </form>
             </div>
         </div>
+                 <!-- Dropdown for Admin Login and Register -->
+                 <div class="dropdown">
+                    <button class="btn btn-custom dropdown-toggle" style="padding: 10px 20px; background-color: #04310e; border: none; color: white; border-radius: 5px;" type="button" id="dropdownAdmin" data-bs-toggle="dropdown" aria-expanded="false">
+                        Admin Login 
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownAdmin">
+                        <br>
+                        <li><a class="dropdown-item" href="{{ route('admin.login') }}">Admin Login</a></li>
+                        <li><a class="dropdown-item" href="{{ route('admin.register') }}">Admin Register</a></li>
+                    </ul>
+                </div>
+            </div>
     </nav>
     <header class="text-white hero" style="position: relative; height: 100vh; width: 100%; margin-bottom: 50px;">
         <!-- Background Image Container -->
@@ -63,11 +75,19 @@
                 A digital marketplace for direct farmer-to-buyer transactions with bidding.
             </p>
             <div style="margin-top: 20px;">
-                <a href="{{ route('login') }}" class="btn btn-custom me-2" style="padding: 10px 20px; background-color: #f9a826; border: none; color: white; border-radius: 5px;">Log In Here</a>
-                <a href="{{ route('register') }}" class="btn btn-custom" style="padding: 10px 20px; background-color: #f9a826; border: none; color: white; border-radius: 5px;">Sign-Up Here</a>
-            </div>
+                <!-- Dropdown for Login and Signup -->
+                <div class="dropdown me-2">
+                    <button class="btn btn-custom dropdown-toggle" style="padding: 10px 20px; background-color: #f9a826; border: none; color: white; border-radius: 5px;" type="button" id="dropdownLogin" data-bs-toggle="dropdown" aria-expanded="false">
+                        Log In 
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownLogin">
+                        <li><a class="dropdown-item" href="{{ route('login') }}">Log In Here</a></li>
+                        <li><a class="dropdown-item" href="{{ route('register') }}">Sign-Up Here</a></li>
+                    </ul>
+                </div>
             
-        </div>
+               
+            
     </header>
     
     

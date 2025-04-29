@@ -7,8 +7,13 @@ use App\Http\Controllers\FarmerController;
 use App\Http\Controllers\BuyerController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\BidController;
 
+use App\Http\Controllers\Admin\BidController as AdminBidController;
+use App\Http\Controllers\BidController;
+use App\Http\Controllers\Admin\Auth\LoginController;
+use App\Http\Controllers\Admin\Auth\RegisterController as AdminRegisterController;
+use App\Http\Controllers\Admin\BidsController;
+use App\Http\Controllers\Admin\DashboardController;
 
 // Home page
 Route::get('/', function () {
@@ -63,8 +68,8 @@ Route::middleware(['auth'])->group(function () {
 Route::post('/products/{product}/close-auction', [ProductController::class, 'closeAuction'])->middleware('auth')->name('products.closeAuction');
 
 
-Route::get('/products/{id}', [ProductController::class, 'shows'])->name('products.show');
 
+Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 
 
 
@@ -75,4 +80,41 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/pay', [PaymentController::class, 'showForm'])->name('payment.form');
     Route::post('/pay', [PaymentController::class, 'processPayment'])->name('payment.process');
 });
-Route::get('/payment/{productId}', [PaymentController::class, 'showForm'])->name('payment.form');
+//payment pdf downloader
+
+Route::post('/payment', [PaymentController::class, 'processPayment'])->name('payment.process');
+Route::get('/payment/{id}/download', [PaymentController::class, 'downloadReceipt'])->name('payment.download');
+
+//admin pannel // 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\UserController;
+
+// Admin routes group with authentication middleware
+Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function () {
+
+    // Admin Dashboard route (after login)
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Resource routes for Users, Products, Bids, and Payments
+    Route::resource('users', UserController::class);
+
+
+        Route::resource('products', \App\Http\Controllers\Admin\ProductController::class);
+
+    
+
+    
+ 
+    Route::resource('bids', BidsController::class);
+    Route::resource('payments', PaymentController::class); // Assuming you have a PaymentController for handling transactions
+});
+
+// Public routes for login and register
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
+
+    Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
+});
+
