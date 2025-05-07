@@ -109,7 +109,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function
     Route::resource('payments', PaymentController::class); // Assuming you have a PaymentController for handling transactions
 });
 
-// Public routes for login and register
+// Admin routes for login and register
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
@@ -118,3 +118,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
 });
 
+//message option
+
+use App\Http\Controllers\CommunicationController;
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/communication', [CommunicationController::class, 'index'])->name('communication.index');
+    Route::post('/communication', [CommunicationController::class, 'store'])->name('communication.store');
+    Route::get('/communication/{user}', [CommunicationController::class, 'showConversation'])->name('communication.with');
+
+});

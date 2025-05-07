@@ -12,6 +12,7 @@
                 </a>
                 <ul class="dropdown-menu">
                     <li><a class="dropdown-item" href="#">🏠 Home</a></li>
+                    <li><a class="dropdown-item" href="{{ route('communication.index') }}">💬 Messages</a></li>
                     <li><a class="dropdown-item" href="{{ route('products.index') }}">📦 Products</a></li>
                     <li><a class="dropdown-item" href="#">📜 Bidding History</a></li>
                     <li><a class="dropdown-item" href="#">🛍️ Order</a></li>

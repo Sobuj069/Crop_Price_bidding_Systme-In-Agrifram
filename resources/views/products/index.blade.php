@@ -23,10 +23,6 @@
                             <strong>Quantity:</strong> {{ $product->description }}
                         </p>
                     </div>
-
-                    <div class="text-center card-footer">
-                        <a href="{{ route('products.show', $product->id) }}" class="btn btn-info btn-sm">View Bidders</a>
-                    </div>
                 </div>
             </div>
         @endforeach

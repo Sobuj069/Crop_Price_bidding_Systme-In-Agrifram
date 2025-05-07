@@ -78,7 +78,6 @@
                     <th>Current Price</th>
                     <th>End Time</th>
                     <th>Quantity</th>
-                    <th>Highest Bidder</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -100,14 +99,6 @@
                         <td>${{ $product->current_price }}</td>
                         <td>{{ $product->end_time }}</td>
                         <td>{{ $product->description }}</td>
-                        <td>
-                            @if ($highestBid && $highestBid->user)
-                                <strong>{{ $highestBid->user->name }}</strong> (ID: {{ $highestBid->user->id }})  
-                                <br>Bid: ${{ $highestBid->bid_amount }} 
-                            @else
-                                No bids yet.
-                            @endif
-                        </td>
                         <td>
                             <a href="{{ route('products.show', $product->id) }}" class="btn btn-info">Bider List Show</a>
                         </td>

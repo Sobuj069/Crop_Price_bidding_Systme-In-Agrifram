@@ -125,12 +125,22 @@ class ProductController extends Controller
 
     public function shows($id)
     {
-        $product = Product::with(['bids' => function ($query) {
-            $query->with('user')->orderBy('bid_amount', 'desc');
-        }])->findOrFail($id);
+        $product = Product::with('bids.user')->findOrFail($id);
 
-        $highestBid = $product->bids->first();
-
-        return view('products.show', compact('product', 'highestBid'));
+        $highestBid = null;
+        $recommendedBid = round($product->starting_price, 2);
+    
+        if (now()->greaterThanOrEqualTo($product->end_time)) {
+            // Bidding ended – get the highest bidder
+            $highestBid = $product->bids->sortByDesc('bid_amount')->first();
+        } else {
+            // Bidding still active – suggest a bid
+            $currentHighest = $product->bids->sortByDesc('bid_amount')->first();
+            if ($currentHighest) {
+                $recommendedBid = round($currentHighest->bid_amount + ($currentHighest->bid_amount * 0.05), 2);
+            }
+        }
+    
+        return view('products.show', compact('product', 'highestBid', 'recommendedBid'));
     }
 }
