@@ -11,7 +11,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\Admin\BidController as AdminBidController;
 use App\Http\Controllers\BidController;
 use App\Http\Controllers\Admin\Auth\LoginController;
-use App\Http\Controllers\Admin\Auth\RegisterController as AdminRegisterController;
+use App\Http\Controllers\Admin\Auth\RegistersController ;
 use App\Http\Controllers\Admin\BidsController;
 use App\Http\Controllers\Admin\DashboardController;
 
@@ -114,8 +114,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
 
-    Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register');
-    Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
+    Route::get('/register', [RegistersController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register', [RegistersController::class, 'register'])->name('register.submit');
 });
 
 //message option
@@ -128,3 +128,5 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/communication/{user}', [CommunicationController::class, 'showConversation'])->name('communication.with');
 
 });
+
+//admin massage view 

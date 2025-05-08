@@ -40,13 +40,16 @@
                         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-        
+                
+             
+
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
+                        <a href="{{ url('/') }}" class="px-4 text-white nav-link btn btn-success ms-2">Home</a>
                         @guest
                             @if (Route::has('login'))
                                 <li class="nav-item">
-                                    <a class="px-4 text-white nav-link btn btn-primary" href="{{ route('login') }}">{{ __('Login') }}</a>
+                                    <a class="px-4 text-white nav-link btn btn-success ms-2" href="{{ route('login') }}">{{ __('Login') }}</a>
                                 </li>
                             @endif
                             @if (Route::has('register'))

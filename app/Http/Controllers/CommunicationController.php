@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Message;
 use App\Events\MessageSent;
+use App\Models\User;
+
 
 class CommunicationController extends Controller
 {
@@ -66,5 +68,34 @@ class CommunicationController extends Controller
     return view('communication.chat', compact('messages', 'receiver'));
 }
 
+//admin massage 
+public function adminMessages()
+{
+    // Get all messages grouped by conversation pairs
+    $conversations = Message::with(['sender', 'receiver'])
+        ->latest()
+        ->get()
+        ->unique(function ($message) {
+            return collect([$message->sender_id, $message->receiver_id])->sort()->implode('_');
+        });
+
+    return view('admin.messages.index', compact('conversations'));
+}
+
+    public function adminConversation($user1, $user2)
+    {
+    $messages = Message::where(function ($query) use ($user1, $user2) {
+        $query->where('sender_id', $user1)
+              ->where('receiver_id', $user2);
+    })->orWhere(function ($query) use ($user1, $user2) {
+        $query->where('sender_id', $user2)
+              ->where('receiver_id', $user1);
+    })->orderBy('created_at')->get();
+
+    $userOne = User::findOrFail($user1);
+    $userTwo = User::findOrFail($user2);
+
+    return view('admin.messages.chat', compact('messages', 'userOne', 'userTwo'));
+}
 
 }
