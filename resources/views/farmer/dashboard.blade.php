@@ -52,8 +52,29 @@
         <h4 class="mb-4">AgriFarm</h4>
         <a href="{{ route('farmer.dashboard') }}" class="active">📊 Farmer Dashboard</a>
         <a href="#">🏠 Home</a>
+      
+            <a class="dropdown-item" href="{{ route('communication.index') }}">
+    💬 Messages
+    @php
+        use App\Models\Message;
+
+        $unreadCount = 0;
+        if (auth()->check()) {
+            $unreadCount = Message::where('receiver_id', auth()->id())
+                            ->where('is_read', false)
+                            ->count();
+        }
+    @endphp
+
+    @if($unreadCount > 0)
+        <span class="badge bg-danger">{{ $unreadCount }}</span>
+    @endif
+</a>
+
+
+
         <a href="{{ route('products.index') }}">📦 Products</a>
-        <a href="#">📜 Bidding History</a>
+        <a href="{{ route('products.biddingHistory') }}">📜 Bidding History</a>
         <a href="#">🛍️ Order</a>
         <a href="{{ route('payment.form') }}">💵 Payment</a>
         <a href="#">⚙️ Settings</a>

@@ -29,4 +29,9 @@ class Product extends Model
         return $this->hasMany(Bid::class);
     }
     
+    public function biddingHistory()
+{
+    return $this->hasOne(\App\Models\BiddingHistory::class);
+}
+    
 }

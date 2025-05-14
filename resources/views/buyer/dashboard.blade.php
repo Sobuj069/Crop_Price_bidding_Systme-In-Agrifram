@@ -12,9 +12,26 @@
                 </a>
                 <ul class="dropdown-menu">
                     <li><a class="dropdown-item" href="#">🏠 Home</a></li>
-                    <li><a class="dropdown-item" href="{{ route('communication.index') }}">💬 Messages</a></li>
+                        <a class="dropdown-item" href="{{ route('communication.index') }}">
+    💬 Messages
+    @php
+        use App\Models\Message;
+
+        $unreadCount = 0;
+        if (auth()->check()) {
+            $unreadCount = Message::where('receiver_id', auth()->id())
+                            ->where('is_read', false)
+                            ->count();
+        }
+    @endphp
+
+    @if($unreadCount > 0)
+        <span class="badge bg-danger">{{ $unreadCount }}</span>
+    @endif
+</a>
+
                     <li><a class="dropdown-item" href="{{ route('products.index') }}">📦 Products</a></li>
-                    <li><a class="dropdown-item" href="#">📜 Bidding History</a></li>
+                    <li> <a class="dropdown-item" href="{{ route('products.biddingHistory') }}">📜 Bidding History</a></li>
                     <li><a class="dropdown-item" href="#">🛍️ Order</a></li>
                     <li><a class="dropdown-item" href="{{ route('payment.form') }}">💵 Payment</a></li>
                     <li><a class="dropdown-item" href="#">⚙️ Settings</a></li>
@@ -58,8 +75,11 @@
                             <strong>Ends At:</strong> {{ $product->end_time }}<br>
                             <strong>Quantity:</strong> {{ $product->description }}<br>
                             <strong>Total Bids:</strong> {{ $product->bids->count() }}<br>
-                            <strong>Highest Bidder:</strong> {{ $highestBid->user->name ?? 'N/A' }}
                         </p>
+
+                        <a href="{{ route('products.buyerView', $product->id) }}" class="btn btn-outline-info btn-sm">View Details</a>
+
+
                         <form action="{{ route('bids.store', $product->id) }}" method="POST">
                             @csrf
                             <input type="number" name="bid_amount" class="form-control" placeholder="Enter your bid" required>

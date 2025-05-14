@@ -22,6 +22,7 @@
                             <strong>Ends At:</strong> {{ $product->end_time }}<br>
                             <strong>Quantity:</strong> {{ $product->description }}
                         </p>
+                            <a href="{{ route('products.buyerView', $product->id) }}" class="btn btn-outline-info btn-sm">View Details</a>
                     </div>
                 </div>
             </div>

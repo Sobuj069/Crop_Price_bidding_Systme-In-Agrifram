@@ -143,4 +143,26 @@ class ProductController extends Controller
     
         return view('products.show', compact('product', 'highestBid', 'recommendedBid'));
     }
+
+    public function biddingHistory()
+    {
+    $histories = \App\Models\BiddingHistory::with(['product', 'winner'])->get();
+
+    return view('products.bidding_history', compact('histories'));
+    }
+
+   
+public function buyerView($id)
+{
+    $product = Product::with('bids.user')->findOrFail($id);
+    $highestBid = $product->bids->sortByDesc('bid_amount')->first();
+    
+    $recommendedBid = $highestBid
+        ? round($highestBid->bid_amount + ($highestBid->bid_amount * 0.05), 2)
+        : round($product->starting_price, 2);
+
+    return view('products.product_info', compact('product', 'highestBid', 'recommendedBid'));
+}
+
+
 }

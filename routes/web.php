@@ -129,4 +129,8 @@ Route::middleware(['auth'])->group(function () {
 
 });
 
-//admin massage view 
+//bidding history Show 
+Route::get('/bidding-history', [ProductController::class, 'biddingHistory'])->name('products.biddingHistory');
+
+//product view file 
+Route::get('/buyer/product/{id}', [ProductController::class, 'buyerView'])->name('products.buyerView');

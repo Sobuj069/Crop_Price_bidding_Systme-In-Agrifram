@@ -54,7 +54,13 @@ class CommunicationController extends Controller
 {
     $authId = Auth::id();
 
-    // Validate user exists (optional)
+    // Mark all unread messages from the other user as read
+    Message::where('sender_id', $userId)
+        ->where('receiver_id', $authId)
+        ->where('is_read', false)
+        ->update(['is_read' => true]);
+
+    // Get all messages between the two users
     $messages = Message::where(function ($query) use ($authId, $userId) {
         $query->where('sender_id', $authId)
               ->where('receiver_id', $userId);
@@ -63,10 +69,12 @@ class CommunicationController extends Controller
               ->where('receiver_id', $authId);
     })->orderBy('created_at')->get();
 
+    // Get the receiver user instance
     $receiver = \App\Models\User::findOrFail($userId);
 
     return view('communication.chat', compact('messages', 'receiver'));
 }
+
 
 //admin massage 
 public function adminMessages()

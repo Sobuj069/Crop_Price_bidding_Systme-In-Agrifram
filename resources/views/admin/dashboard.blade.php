@@ -146,7 +146,8 @@
         <thead class="thead-dark">
             <tr>
                 <th>ID</th>
-                <th>User</th>
+                <th>User ID</th>
+                    <th>User</th>
                 <th>Transaction ID</th>
                 <th>Amount (tk)</th>
                 <th>Status</th>
@@ -157,7 +158,7 @@
             @foreach($payments as $payment)
             <tr>
                 <td>{{ $payment->id }}</td>
-                <td>{{ optional($payment->user)->name ?? 'N/A' }}</td>
+               <td>{{ $payment->user_id }}</td>
                 <td>{{ $payment->transaction_id }}</td>
                 <td>{{ number_format($payment->amount, 2) }}</td>
                 <td>{{ ucfirst($payment->status) }}</td>
