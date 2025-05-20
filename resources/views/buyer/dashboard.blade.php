@@ -31,7 +31,9 @@
 </a>
 
                     <li><a class="dropdown-item" href="{{ route('products.index') }}">📦 Products</a></li>
-                    <li> <a class="dropdown-item" href="{{ route('products.biddingHistory') }}">📜 Bidding History</a></li>
+                   <li class="nav-item">
+    <a class="dropdown-item" href="{{ route('products.bidStore') }}">Bid Store</a>
+                   </li >
                     <li><a class="dropdown-item" href="#">🛍️ Order</a></li>
                     <li><a class="dropdown-item" href="{{ route('payment.form') }}">💵 Payment</a></li>
                     <li><a class="dropdown-item" href="#">⚙️ Settings</a></li>

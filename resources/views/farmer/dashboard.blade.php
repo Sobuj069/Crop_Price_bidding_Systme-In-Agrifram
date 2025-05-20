@@ -74,7 +74,8 @@
 
 
         <a href="{{ route('products.index') }}">📦 Products</a>
-        <a href="{{ route('products.biddingHistory') }}">📜 Bidding History</a>
+    <a class="nav-link" href="{{ route('products.bidStore') }}">Bid Store</a>
+
         <a href="#">🛍️ Order</a>
         <a href="{{ route('payment.form') }}">💵 Payment</a>
         <a href="#">⚙️ Settings</a>

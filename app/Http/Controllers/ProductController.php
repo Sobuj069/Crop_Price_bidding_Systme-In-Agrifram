@@ -163,6 +163,39 @@ public function buyerView($id)
 
     return view('products.product_info', compact('product', 'highestBid', 'recommendedBid'));
 }
+//bid Store 
+public function bidStore()
+{
+    // Fetch products whose bidding has ended
+    $endedProducts = Product::with(['bids.user', 'farmer'])
+        ->where('end_time', '<=', now())
+        ->get();
+
+    // Get highest bid for each product
+    $endedProducts = $endedProducts->map(function ($product) {
+        $highestBid = $product->bids->sortByDesc('bid_amount')->first();
+        $product->highest_bid = $highestBid;
+        return $product;
+    });
+
+    return view('products.bid_store', compact('endedProducts'));
+}
+
+public function downloadSingleBid($id)
+{
+    $product = Product::with(['bids.user', 'farmer'])->findOrFail($id);
+
+    if (now()->lessThan($product->end_time)) {
+        return redirect()->back()->with('error', 'Bidding not ended yet for this product.');
+    }
+
+    $highestBid = $product->bids->sortByDesc('bid_amount')->first();
+    $product->highest_bid = $highestBid;
+
+    $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('products.single_bid_pdf', compact('product'));
+
+    return $pdf->download("BidDetails_{$product->id}.pdf");
+}
 
 
 }

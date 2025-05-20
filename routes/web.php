@@ -134,3 +134,8 @@ Route::get('/bidding-history', [ProductController::class, 'biddingHistory'])->na
 
 //product view file 
 Route::get('/buyer/product/{id}', [ProductController::class, 'buyerView'])->name('products.buyerView');
+//bid store 
+Route::get('/bid-store', [ProductController::class, 'bidStore'])->name('products.bidStore');
+
+//bid store Download 
+Route::get('/bid-store/{id}/download', [ProductController::class, 'downloadSingleBid'])->name('products.bidStore.singleDownload');
