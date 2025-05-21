@@ -21,14 +21,20 @@
             <p><strong>Recommended Bid:</strong> ${{ $recommendedBid }}</p>
 
             @if(now()->lessThan($product->end_time))
-                <form action="{{ route('bids.store', $product->id) }}" method="POST" class="mt-3">
-                    @csrf
-                    <div class="mb-3">
-                        <label for="bid_amount" class="form-label">Your Bid Amount ($):</label>
-                        <input type="number" step="0.01" name="bid_amount" class="form-control" required placeholder="Enter your bid">
+                @if(auth()->check() && auth()->user()->role === 'buyer')
+                    <form action="{{ route('bids.store', $product->id) }}" method="POST" class="mt-3">
+                        @csrf
+                        <div class="mb-3">
+                            <label for="bid_amount" class="form-label">Your Bid Amount ($):</label>
+                            <input type="number" step="0.01" name="bid_amount" class="form-control" required placeholder="Enter your bid">
+                        </div>
+                        <button type="submit" class="btn btn-success">Place Bid</button>
+                    </form>
+                @else
+                    <div class="mt-3 alert alert-info">
+                        Only buyers can place bids.
                     </div>
-                    <button type="submit" class="btn btn-success">Place Bid</button>
-                </form>
+                @endif
             @else
                 <div class="mt-3 alert alert-warning">
                     Bidding has ended.

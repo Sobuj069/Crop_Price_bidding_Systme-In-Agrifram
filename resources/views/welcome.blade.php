@@ -28,7 +28,7 @@
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}">Products</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
                 </ul>
                  <!-- Search Bar -->
@@ -53,7 +53,7 @@
                     <ul class="dropdown-menu" aria-labelledby="dropdownAdmin">
                         <br>
                         <li><a class="dropdown-item" href="{{ route('admin.login') }}">Admin Login</a></li>
-                        <li><a class="dropdown-item" href="{{ route('admin.register') }}">Admin Register</a></li>
+                    <!--    <li><a class="dropdown-item" href="{{ route('admin.register') }}">Admin Register</a></li> -->
                     </ul>
                 </div>
             </div>

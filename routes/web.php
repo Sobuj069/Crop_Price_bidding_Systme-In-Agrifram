@@ -118,6 +118,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/register', [RegistersController::class, 'register'])->name('register.submit');
 });
 
+
 //message option
 
 use App\Http\Controllers\CommunicationController;

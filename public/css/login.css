@@ -1,61 +1,29 @@
-/* Gradient background for the body */
-body {
-    background: linear-gradient(to right, #c7f840, #c7f840);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* login.css */
+.login-bg {
+    background-color: #e8f5e9;
 }
 
-/* Styling for the login card */
 .login-card {
-    background: linear-gradient(135deg,  #c7f840,  #c7f840);
-    border-radius: 12px;
-    overflow: hidden;
+    background: #fff;
 }
 
-/* Gradient header for login */
 .login-header {
-    background: linear-gradient(135deg,  #c7f840, #c7f840);
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
     font-size: 24px;
     font-weight: bold;
-    padding: 15px;
 }
 
-/* Input field custom styling */
-.custom-input {
-    border: 2px solid  #c7f840;
-    border-radius: 8px;
-    padding: 10px;
-    font-size: 16px;
-}
-
-/* Custom input focus effect */
-.custom-input:focus {
-    border-color: #c7f840;
-    box-shadow: 0 0 10px rgba(192, 253, 51, 0.5);
-}
-
-/* Login button styles */
 .login-btn {
-    background: linear-gradient(135deg,  #c7f840, #c7f840);
-    color: white;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
     border: none;
-    padding: 12px 30px;
-    border-radius: 8px;
-    font-size: 18px;
-    transition: all 0.3s ease-in-out;
+    transition: background 0.3s ease;
 }
 
-/* Hover effect for the login button */
 .login-btn:hover {
-    background: linear-gradient(135deg, #c7f840,  #c7f840);
-    transform: scale(1.05);
+    background: linear-gradient(135deg, #43a047, #1b5e20);
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
-    .container {
-        width: 90%;
-    }
+input.form-control {
+    padding: 10px 12px;
+    border-radius: 8px;
 }

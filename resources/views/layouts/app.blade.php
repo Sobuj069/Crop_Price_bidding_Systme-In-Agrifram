@@ -20,7 +20,6 @@
     @yield('scripts')
 
 
-
     <!-- Bootstrap JS -->
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -78,11 +77,11 @@
                             @if(Auth::check())
                                 @if(Auth::user()->isFarmer())
                                     <li class="nav-item">
-                                        <a href="{{ route('farmer.dashboard') }}" class="nav-link">📊 Farmer Dashboard</a>
+                                        <a href="{{ route('farmer.dashboard') }}" style="color: white;" class="nav-link">📊 Farmer Dashboard</a>
                                     </li>
                                 @elseif(Auth::user()->isBuyer())
                                     <li class="nav-item">
-                                        <a href="{{ route('buyer.dashboard') }}" class="nav-link">📊 Buyer Dashboard</a>
+                                        <a href="{{ route('buyer.dashboard') }}"  style="color: white;" class="nav-link">📊 Buyer Dashboard</a>
                                     </li>
                                 @endif
                             @endif
@@ -94,7 +93,7 @@
         
         <style>
             .bg-olive {
-                background-color: #52524e !important;
+                background-color:  #143a02 !important;
             }
         </style>
 
